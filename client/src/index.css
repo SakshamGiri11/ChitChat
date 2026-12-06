@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  /* Modern Web Guidance: prevent page scroll behind native modal dialogs */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(9 9 11 / 0.56);
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* Modern Web Guidance: defer validation styling until user commits or submits */
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: rgb(225 29 72);
+}
+
+.field-input:is(:user-valid) {
+  border-color: rgb(16 185 129);
+}
+
+.field-error-msg {
+  display: none;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: flex;
+}
+
+/* Visually hidden utility for ARIA live region announcements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

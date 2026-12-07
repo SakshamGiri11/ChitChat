@@ -5,23 +5,6 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { ApiClientError } from "../lib/api";
 
-const DEMO_USERS = [
-  {
-    name: "Alex Rivera",
-    handle: "alexrivera",
-    email: "alex@chitchat.dev",
-    password: "Password123!",
-    role: "Staff Frontend Architect",
-  },
-  {
-    name: "Maya Lin",
-    handle: "mayalin",
-    email: "maya@chitchat.dev",
-    password: "Password123!",
-    role: "Product Designer",
-  },
-];
-
 export function AuthPage() {
   const { user, login, register } = useAuth();
   const { showToast } = useToast();

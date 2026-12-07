@@ -1,4 +1,4 @@
-import { Loader2, Sparkles, Zap } from "lucide-react";
+import { Loader2, Zap } from "lucide-react";
 import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";

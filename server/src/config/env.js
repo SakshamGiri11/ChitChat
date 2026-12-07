@@ -17,5 +17,8 @@ export const env = {
   jwtRefreshSecret:
     process.env.JWT_REFRESH_SECRET ||
     "pulse_dev_refresh_secret_key_0123456789abcdef",
-  clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
+  clientUrls: (process.env.CLIENT_URL || "http://localhost:5173")
+    .split(",")
+    .map((u) => u.trim().replace(/\/$/, ""))
+    .filter(Boolean),
 };

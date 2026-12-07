@@ -14,7 +14,7 @@ import { extractTagsAndMentions } from "../utils/textParser.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SEED_UPLOAD_DIR = path.resolve(__dirname, "../../uploads/seed");
 
-function ensureSeedAssets() {
+export function ensureSeedAssets() {
   fs.mkdirSync(SEED_UPLOAD_DIR, { recursive: true });
 
   const avatars = [

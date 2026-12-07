@@ -39,7 +39,7 @@ export function verifyRefreshToken(token) {
 export function getCookieOptions(maxAgeMs) {
   return {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: env.isProd ? "none" : "lax",
     secure: env.isProd,
     path: "/",
     ...(maxAgeMs !== undefined ? { maxAge: maxAgeMs } : {}),

@@ -305,30 +305,6 @@ export function AuthPage() {
               {mode === "login" ? "Sign in" : "Create account"}
             </button>
           </form>
-
-          {/* One-click Demo User Login Helper */}
-          <div className="mt-6 border-t border-zinc-200 pt-5 dark:border-zinc-800">
-            <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
-              <Sparkles className="h-3.5 w-3.5 text-brand-600 dark:text-indigo-400" />
-              <span>Instant Demo User Login</span>
-            </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {DEMO_USERS.map((demo) => (
-                <button
-                  key={demo.handle}
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => void handleDemoLogin(demo)}
-                  className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-left transition hover:border-brand-500 hover:bg-brand-50/40 disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-indigo-500"
-                >
-                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                    {demo.name}
-                  </p>
-                  <p className="text-[11px] text-zinc-500">@{demo.handle}</p>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </div>

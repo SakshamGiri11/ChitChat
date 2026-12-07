@@ -76,24 +76,6 @@ export function AuthPage() {
     }
   };
 
-  const handleDemoLogin = async (demo: (typeof DEMO_USERS)[number]) => {
-    setFormError("");
-    setFieldErrors({});
-    setSubmitting(true);
-    try {
-      const loggedIn = await login(demo.email, demo.password);
-      showToast(
-        `Signed in as ${loggedIn.name} (@${loggedIn.handle})`,
-        "success",
-      );
-      navigate("/");
-    } catch (err) {
-      setFormError(err instanceof Error ? err.message : "Demo login failed");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   return (
     <div className="flex min-h-dvh items-center justify-center bg-zinc-50 px-4 py-10 dark:bg-zinc-950">
       <div className="w-full max-w-md space-y-6">

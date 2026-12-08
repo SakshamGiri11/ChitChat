@@ -1,3 +1,4 @@
+import { uploadBufferToCloudinary } from "../utils/cloudinary.js";
 import express from "express";
 import { z } from "zod";
 import { optionalAuth, requireAuth } from "../middleware/auth.js";
@@ -105,16 +106,23 @@ router.patch(
     // }
 
     if (req.files?.avatar?.[0]) {
-      const f = req.files.avatar[0];
-      updates.avatarUrl = f.buffer
-        ? await uploadBufferToCloudinary(f.buffer, "pulse-social/avatars")
-        : `/uploads/${f.filename}`;
+      const avatarFile = req.files.avatar[0];
+      updates.avatarUrl = avatarFile.buffer
+        ? await uploadBufferToCloudinary(
+            avatarFile.buffer,
+            "pulse-social/avatars",
+          )
+        : `/uploads/${avatarFile.filename}`;
     }
+
     if (req.files?.banner?.[0]) {
-      const f = req.files.banner[0];
-      updates.bannerUrl = f.buffer
-        ? await uploadBufferToCloudinary(f.buffer, "pulse-social/banners")
-        : `/uploads/${f.filename}`;
+      const bannerFile = req.files.banner[0];
+      updates.bannerUrl = bannerFile.buffer
+        ? await uploadBufferToCloudinary(
+            bannerFile.buffer,
+            "pulse-social/banners",
+          )
+        : `/uploads/${bannerFile.filename}`;
     }
 
     const updated = await User.findByIdAndUpdate(

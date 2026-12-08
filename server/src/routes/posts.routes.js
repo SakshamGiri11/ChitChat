@@ -1,3 +1,4 @@
+import { uploadBufferToCloudinary } from "../utils/cloudinary.js";
 import express from "express";
 import { z } from "zod";
 import { optionalAuth, requireAuth } from "../middleware/auth.js";
@@ -142,15 +143,13 @@ router.post(
 
     if (req.files && req.files.length > 0) {
       for (const file of req.files) {
-        // media.push({
-        //   url: `/uploads/${file.filename}`,
-        //   alt: parsed.imageAlt || 'Uploaded attachment',
-        // });
-
         const url = file.buffer
           ? await uploadBufferToCloudinary(file.buffer, "pulse-social/posts")
           : `/uploads/${file.filename}`;
-        media.push({ url, alt: parsed.imageAlt || "Uploaded attachment" });
+        media.push({
+          url,
+          alt: parsed.imageAlt || "Uploaded attachment",
+        });
       }
     } else if (parsed.imageUrl) {
       media.push({

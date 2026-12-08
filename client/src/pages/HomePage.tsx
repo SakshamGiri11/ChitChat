@@ -102,15 +102,14 @@ export function HomePage() {
               Join the conversation on ChitChat
             </p>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
-              Sign in with one click using a demo account to post, reply, and
-              follow creators.
+              Sign in to post, reply, and follow creators.
             </p>
           </div>
           <Link
             to="/login"
             className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-700"
           >
-            Sign in / Demo
+            Sign in
           </Link>
         </div>
       )}
